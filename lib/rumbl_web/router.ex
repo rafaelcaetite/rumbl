@@ -20,7 +20,8 @@ defmodule RumblWeb.Router do
     get "/", PageController, :home
     get "/users", UserController, :index
     get "/users/:id", UserController, :show
-
+    get "/videos", VideoController, :index
+    get "/videos/:id", VideoController, :show
   end
 
   # Other scopes may use custom stacks.
