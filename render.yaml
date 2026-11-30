@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: rumbl
+    runtime: elixir
+    plan: free
+    buildCommand: ./build.sh
+    startCommand: _build/prod/rel/rumbl/bin/rumbl start
+    envVars:
+      - key: SECRET_KEY_BASE
+        sync: false
+      - key: PHX_SERVER
+        value: "true"
+      - key: MIX_ENV
+        value: prod
+      - key: ELIXIR_VERSION
+        value: 1.18.3
+      - key: ERLANG_VERSION
+        value: 27.3.4
